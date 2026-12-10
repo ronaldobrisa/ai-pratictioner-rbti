@@ -1,0 +1,754 @@
+html_content = """<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud &amp; DevOps Quiz &amp; Flashcards — Standalone</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --success: #22c55e;
+      --danger: #ef4444;
+      --warning: #f59e0b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #172554 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 1.5rem;
+      line-height: 1.5;
+    }
+
+    .app-shell {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+      padding: 1.25rem 1.5rem;
+      background: rgba(17, 24, 39, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      backdrop-filter: blur(8px);
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin-top: 0.2rem;
+    }
+
+    .mode-switch {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 0.25rem;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+    }
+
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mode-btn.active {
+      background: var(--accent);
+      color: #062033;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+    }
+
+    .topic-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .pill {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover, .pill.active {
+      border-color: var(--accent);
+      color: var(--text);
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 1rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stats-bar span strong {
+      color: var(--text);
+    }
+
+    .card-panel {
+      background: rgba(17, 24, 39, 0.92);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 1.75rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+
+    .meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+      gap: 0.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .tag {
+      background: rgba(129, 140, 248, 0.18);
+      color: #c7d2fe;
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    .question-text {
+      font-size: 1.2rem;
+      font-weight: 650;
+      margin-bottom: 1.25rem;
+      color: var(--text);
+    }
+
+    .options-list {
+      display: grid;
+      gap: 0.7rem;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 0.9rem 1.1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.96rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      border-color: var(--success);
+      background: rgba(34, 197, 94, 0.16);
+    }
+
+    .option-btn.wrong {
+      border-color: var(--danger);
+      background: rgba(239, 68, 68, 0.16);
+    }
+
+    .feedback-box {
+      margin-top: 1.25rem;
+      padding: 1rem 1.15rem;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.85);
+      font-size: 0.93rem;
+      color: #e2e8f0;
+    }
+
+    .feedback-box.ok {
+      border-color: rgba(34, 197, 94, 0.5);
+    }
+
+    .feedback-box.err {
+      border-color: rgba(239, 68, 68, 0.5);
+    }
+
+    .flashcard-box {
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-radius: 16px;
+      background: linear-gradient(145deg, var(--surface-2), #0f172a);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .flashcard-box:hover {
+      border-color: var(--accent);
+    }
+
+    .flashcard-side {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .flashcard-content {
+      font-size: 1.2rem;
+      font-weight: 600;
+      max-width: 620px;
+    }
+
+    .flashcard-hint {
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 0.65rem 1.15rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn:hover {
+      border-color: var(--accent);
+    }
+
+    .btn.primary {
+      background: var(--accent);
+      color: #062033;
+      border-color: var(--accent);
+    }
+
+    .btn.success {
+      background: rgba(34, 197, 94, 0.2);
+      border-color: var(--success);
+      color: #dcfce7;
+    }
+
+    .btn.warn {
+      background: rgba(245, 158, 11, 0.2);
+      border-color: var(--warning);
+      color: #fef3c7;
+    }
+
+    .summary-box {
+      text-align: center;
+      padding: 1rem 0;
+    }
+
+    .summary-box h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .summary-box p {
+      color: var(--muted);
+      margin-bottom: 1.25rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 600px) {
+      body { padding: 1rem; }
+      .card-panel { padding: 1.25rem; }
+      .question-text { font-size: 1.05rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header>
+      <div class="brand">
+        <h1>Cloud, DevOps &amp; AI — Quiz &amp; Flashcards</h1>
+        <p>Arquivo único standalone pronto para abrir no navegador ou publicar no GitHub Pages</p>
+      </div>
+      <div class="mode-switch" role="tablist" aria-label="Modo de estudo">
+        <button id="tab-quiz" class="mode-btn active" type="button">Quiz</button>
+        <button id="tab-flashcards" class="mode-btn" type="button">Flashcards</button>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <div id="topic-pills" class="topic-pills"></div>
+      <div class="stats-bar">
+        <span>Acertos: <strong id="stat-score">0</strong></span>
+        <span>Revisados: <strong id="stat-reviewed">0</strong></span>
+      </div>
+    </div>
+
+    <!-- MODO QUIZ -->
+    <section id="quiz-view" class="card-panel">
+      <div id="quiz-active">
+        <div class="meta-row">
+          <span id="quiz-counter">Questão 1 de 1</span>
+          <span id="quiz-topic" class="tag">AWS</span>
+        </div>
+        <div id="quiz-question" class="question-text"></div>
+        <div id="quiz-options" class="options-list"></div>
+        <div id="quiz-feedback" class="feedback-box hidden"></div>
+        <div class="actions-row">
+          <button id="quiz-restart-topic" class="btn" type="button">Reiniciar tema</button>
+          <button id="quiz-next" class="btn primary" type="button">Próxima questão</button>
+        </div>
+      </div>
+
+      <div id="quiz-summary" class="summary-box hidden">
+        <h2>Sessão concluída!</h2>
+        <p id="quiz-summary-text"></p>
+        <button id="quiz-play-again" class="btn primary" type="button">Jogar novamente</button>
+      </div>
+    </section>
+
+    <!-- MODO FLASHCARDS -->
+    <section id="flashcards-view" class="card-panel hidden">
+      <div class="meta-row">
+        <span id="fc-counter">Card 1 de 1</span>
+        <span id="fc-topic" class="tag">DevOps</span>
+      </div>
+
+      <div id="fc-card" class="flashcard-box" tabindex="0" role="button" aria-label="Virar flashcard">
+        <div id="fc-side" class="flashcard-side">Frente</div>
+        <div id="fc-text" class="flashcard-content"></div>
+        <div class="flashcard-hint">Clique ou pressione Espaço/Enter para virar o card</div>
+      </div>
+
+      <div class="actions-row">
+        <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+          <button id="fc-hard" class="btn warn" type="button">Revisar depois</button>
+          <button id="fc-easy" class="btn success" type="button">Dominei</button>
+        </div>
+        <div style="display:flex; gap:0.5rem;">
+          <button id="fc-prev" class="btn" type="button">Anterior</button>
+          <button id="fc-next" class="btn primary" type="button">Próximo</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const DECK = [
+      {
+        id: 1,
+        topic: "AWS",
+        question: "Qual serviço da AWS é indicado para armazenar objetos e aplicar políticas de ciclo de vida para camadas de arquivamento de baixo custo, como Glacier?",
+        options: [
+          "Amazon S3",
+          "Amazon EC2 Instance Store",
+          "AWS Secrets Manager",
+          "Amazon SQS"
+        ],
+        answer: 0,
+        explanation: "O Amazon S3 permite configurar Lifecycle Rules para transicionar automaticamente objetos entre classes como Standard, Standard-IA e Glacier.",
+        front: "Amazon S3 — Lifecycle Policies & Glacier",
+        back: "Permite mover objetos automaticamente para classes de menor custo (como S3 Glacier) conforme regras de idade/acesso, mantendo durabilidade de 99,999999999% (11 noves)."
+      },
+      {
+        id: 2,
+        topic: "AWS",
+        question: "No modelo de Responsabilidade Compartilhada da AWS, o que é de responsabilidade do cliente?",
+        options: [
+          "Segurança física dos data centers",
+          "Manutenção de cabos de rede e hardware dos servidores",
+          "Gerenciamento de permissões IAM, criptografia de dados e configuração de Security Groups",
+          "Substituição de discos físicos defeituosos na infraestrutura"
+        ],
+        answer: 2,
+        explanation: "A AWS cuida da segurança 'da' nuvem (infraestrutura global, hardware, rede); o cliente cuida da segurança 'na' nuvem (IAM, dados, sistemas convidados e redes virtuais).",
+        front: "Responsabilidade Compartilhada: 'Da' nuvem vs. 'Na' nuvem",
+        back: "AWS = segurança DA nuvem (infraestrutura física/hospedeiro). Cliente = segurança NA nuvem (IAM, dados, criptografia, configurações de rede e aplicações)."
+      },
+      {
+        id: 3,
+        topic: "Terraform & IaC",
+        question: "Qual comando do Terraform inicializa o diretório de trabalho, baixa providers e configura o backend de estado?",
+        options: [
+          "terraform apply",
+          "terraform init",
+          "terraform fmt",
+          "terraform taint"
+        ],
+        answer: 1,
+        explanation: "O 'terraform init' prepara o diretório, instala plugins de providers (como AWS) e inicializa o backend.",
+        front: "Fluxo básico do Terraform (init / plan / apply)",
+        back: "'terraform init' inicializa e baixa providers; 'terraform plan' simula e mostra mudanças; 'terraform apply' executa e provisiona a infraestrutura."
+      },
+      {
+        id: 4,
+        topic: "Containers & K8s",
+        question: "Qual é a principal função de um Helm Chart no ecossistema Kubernetes?",
+        options: [
+          "Substituir o kube-scheduler por um balanceador L4",
+          "Empacotar, versionar e parametrizar manifestos Kubernetes para instalação e atualização reprodutível",
+          "Executar máquinas virtuais KVM sem kernel Linux compartilhado",
+          "Capturar pacotes TCP diretamente na placa de rede física do host"
+        ],
+        answer: 1,
+        explanation: "O Helm atua como gerenciador de pacotes para Kubernetes, usando templates e values.yaml para implantar aplicações de forma padronizada.",
+        front: "Helm Chart no Kubernetes",
+        back: "Empacota manifestos YAML parametrizáveis (via values.yaml) com controle de versão, facilitando deploy, rollback e gerenciamento de releases no cluster."
+      },
+      {
+        id: 5,
+        topic: "Automação & IA",
+        question: "Em fluxos de automação como n8n integrados a LLMs e serviços como Amazon SNS, qual vantagem central esse padrão oferece?",
+        options: [
+          "Elimina a necessidade de tratar webhooks ou autenticação em APIs externas",
+          "Permite orquestrar gatilhos, transformação de dados, inferência de IA e notificações multi-canal de forma visual e modular",
+          "Compila fluxos JSON em binários nativos de kernel sem runtime",
+          "Substitui bancos de dados relacionais como backup transacional ACID"
+        ],
+        answer: 1,
+        explanation: "Plataformas como n8n conectam eventos/webhooks, modelos de IA e serviços como SNS para automatizar pipelines com rastreabilidade.",
+        front: "Orquestração com n8n + IA + Notificações (SNS)",
+        back: "Conecta gatilhos, lógica condicional, prompts/LLMs e canais de saída (ex.: Amazon SNS) em workflows reutilizáveis e fáceis de manter."
+      },
+      {
+        id: 6,
+        topic: "Redes & Segurança",
+        question: "Qual é o papel principal de um portal cativo / controlador de acesso como CoovaChilli ou PacketFence em redes Wi-Fi?",
+        options: [
+          "Aumentar a potência de transmissão RF acima do limite regulatório",
+          "Interceptar e autenticar sessões de rede antes de liberar acesso completo à internet/rede",
+          "Substituir o protocolo DNS por tradução de endereços MAC estáticos",
+          "Criptografar tráfego exclusivamente na camada física óptica"
+        ],
+        answer: 1,
+        explanation: "Controladores de acesso e portais cativos controlam autenticação, autorização e políticas de sessão (captive portal / RADIUS / VLAN) para clientes na rede.",
+        front: "Portal Cativo & Controle de Acesso de Rede",
+        back: "Gerencia autenticação e políticas de sessão dos clientes antes de liberar o tráfego completo, frequentemente integrado a RADIUS, VLANs e políticas de rede."
+      }
+    ];
+
+    const state = {
+      mode: "quiz",
+      topic: "Todos",
+      quizIndex: 0,
+      quizAnswered: false,
+      quizSelected: null,
+      score: 0,
+      reviewedIds: new Set(),
+      fcIndex: 0,
+      fcFlipped: false
+    };
+
+    const el = {
+      tabQuiz: document.getElementById("tab-quiz"),
+      tabFlashcards: document.getElementById("tab-flashcards"),
+      topicPills: document.getElementById("topic-pills"),
+      statScore: document.getElementById("stat-score"),
+      statReviewed: document.getElementById("stat-reviewed"),
+      quizView: document.getElementById("quiz-view"),
+      quizActive: document.getElementById("quiz-active"),
+      quizSummary: document.getElementById("quiz-summary"),
+      quizCounter: document.getElementById("quiz-counter"),
+      quizTopic: document.getElementById("quiz-topic"),
+      quizQuestion: document.getElementById("quiz-question"),
+      quizOptions: document.getElementById("quiz-options"),
+      quizFeedback: document.getElementById("quiz-feedback"),
+      quizNext: document.getElementById("quiz-next"),
+      quizRestartTopic: document.getElementById("quiz-restart-topic"),
+      quizSummaryText: document.getElementById("quiz-summary-text"),
+      quizPlayAgain: document.getElementById("quiz-play-again"),
+      flashcardsView: document.getElementById("flashcards-view"),
+      fcCounter: document.getElementById("fc-counter"),
+      fcTopic: document.getElementById("fc-topic"),
+      fcCard: document.getElementById("fc-card"),
+      fcSide: document.getElementById("fc-side"),
+      fcText: document.getElementById("fc-text"),
+      fcPrev: document.getElementById("fc-prev"),
+      fcNext: document.getElementById("fc-next"),
+      fcHard: document.getElementById("fc-hard"),
+      fcEasy: document.getElementById("fc-easy")
+    };
+
+    function getFilteredItems() {
+      if (state.topic === "Todos") return DECK;
+      return DECK.filter((item) => item.topic === state.topic);
+    }
+
+    function renderTopics() {
+      const topics = ["Todos", ...new Set(DECK.map((d) => d.topic))];
+      el.topicPills.innerHTML = "";
+      topics.forEach((t) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "pill" + (state.topic === t ? " active" : "");
+        btn.textContent = t;
+        btn.addEventListener("click", () => {
+          state.topic = t;
+          state.quizIndex = 0;
+          state.quizAnswered = false;
+          state.quizSelected = null;
+          state.fcIndex = 0;
+          state.fcFlipped = false;
+          el.quizSummary.classList.add("hidden");
+          el.quizActive.classList.remove("hidden");
+          render();
+        });
+        el.topicPills.appendChild(btn);
+      });
+    }
+
+    function updateStats() {
+      el.statScore.textContent = String(state.score);
+      el.statReviewed.textContent = String(state.reviewedIds.size);
+    }
+
+    function renderQuiz() {
+      const items = getFilteredItems();
+      if (!items.length) return;
+
+      if (state.quizIndex >= items.length) {
+        el.quizActive.classList.add("hidden");
+        el.quizSummary.classList.remove("hidden");
+        el.quizSummaryText.textContent = `Você concluiu ${items.length} questão(ões) no tema "${state.topic}" com ${state.score} ponto(s) acumulado(s).`;
+        return;
+      }
+
+      el.quizSummary.classList.add("hidden");
+      el.quizActive.classList.remove("hidden");
+
+      const item = items[state.quizIndex];
+      el.quizCounter.textContent = `Questão ${state.quizIndex + 1} de ${items.length}`;
+      el.quizTopic.textContent = item.topic;
+      el.quizQuestion.textContent = item.question;
+      el.quizOptions.innerHTML = "";
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn";
+        const letter = String.fromCharCode(65 + idx);
+        btn.innerHTML = `<strong>${letter})</strong> <span>${opt}</span>`;
+
+        if (state.quizAnswered) {
+          btn.disabled = true;
+          if (idx === item.answer) btn.classList.add("correct");
+          else if (idx === state.quizSelected) btn.classList.add("wrong");
+        } else {
+          btn.addEventListener("click", () => {
+            state.quizAnswered = true;
+            state.quizSelected = idx;
+            state.reviewedIds.add(item.id);
+            if (idx === item.answer) state.score += 1;
+            updateStats();
+            renderQuiz();
+          });
+        }
+
+        el.quizOptions.appendChild(btn);
+      });
+
+      if (state.quizAnswered) {
+        const hit = state.quizSelected === item.answer;
+        el.quizFeedback.className = "feedback-box " + (hit ? "ok" : "err");
+        el.quizFeedback.innerHTML = `<strong>${hit ? "Correto!" : "Não foi dessa vez."}</strong> ${item.explanation}`;
+        el.quizFeedback.classList.remove("hidden");
+      } else {
+        el.quizFeedback.classList.add("hidden");
+      }
+
+      el.quizNext.textContent = state.quizIndex + 1 === items.length ? "Ver resumo" : "Próxima questão";
+    }
+
+    function renderFlashcards() {
+      const items = getFilteredItems();
+      if (!items.length) return;
+      if (state.fcIndex >= items.length) state.fcIndex = 0;
+      if (state.fcIndex < 0) state.fcIndex = items.length - 1;
+
+      const item = items[state.fcIndex];
+      el.fcCounter.textContent = `Card ${state.fcIndex + 1} de ${items.length}`;
+      el.fcTopic.textContent = item.topic;
+      el.fcSide.textContent = state.fcFlipped ? "Verso (Resposta)" : "Frente (Conceito)";
+      el.fcText.textContent = state.fcFlipped ? item.back : item.front;
+    }
+
+    function render() {
+      renderTopics();
+      updateStats();
+
+      const isQuiz = state.mode === "quiz";
+      el.tabQuiz.classList.toggle("active", isQuiz);
+      el.tabFlashcards.classList.toggle("active", !isQuiz);
+      el.quizView.classList.toggle("hidden", !isQuiz);
+      el.flashcardsView.classList.toggle("hidden", isQuiz);
+
+      if (isQuiz) renderQuiz();
+      else renderFlashcards();
+    }
+
+    el.tabQuiz.addEventListener("click", () => {
+      state.mode = "quiz";
+      render();
+    });
+
+    el.tabFlashcards.addEventListener("click", () => {
+      state.mode = "flashcards";
+      state.fcFlipped = false;
+      render();
+    });
+
+    el.quizNext.addEventListener("click", () => {
+      state.quizIndex += 1;
+      state.quizAnswered = false;
+      state.quizSelected = null;
+      renderQuiz();
+    });
+
+    el.quizRestartTopic.addEventListener("click", () => {
+      state.quizIndex = 0;
+      state.quizAnswered = false;
+      state.quizSelected = null;
+      renderQuiz();
+    });
+
+    el.quizPlayAgain.addEventListener("click", () => {
+      state.quizIndex = 0;
+      state.quizAnswered = false;
+      state.quizSelected = null;
+      renderQuiz();
+    });
+
+    function flipCard() {
+      state.fcFlipped = !state.fcFlipped;
+      const items = getFilteredItems();
+      if (items[state.fcIndex]) {
+        state.reviewedIds.add(items[state.fcIndex].id);
+        updateStats();
+      }
+      renderFlashcards();
+    }
+
+    el.fcCard.addEventListener("click", flipCard);
+    el.fcCard.addEventListener("keydown", (e) => {
+      if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        flipCard();
+      }
+    });
+
+    el.fcPrev.addEventListener("click", () => {
+      state.fcIndex -= 1;
+      state.fcFlipped = false;
+      renderFlashcards();
+    });
+
+    el.fcNext.addEventListener("click", () => {
+      state.fcIndex += 1;
+      state.fcFlipped = false;
+      renderFlashcards();
+    });
+
+    el.fcHard.addEventListener("click", () => {
+      const items = getFilteredItems();
+      if (items[state.fcIndex]) state.reviewedIds.add(items[state.fcIndex].id);
+      state.fcIndex += 1;
+      state.fcFlipped = false;
+      render();
+    });
+
+    el.fcEasy.addEventListener("click", () => {
+      const items = getFilteredItems();
+      if (items[state.fcIndex]) {
+        state.reviewedIds.add(items[state.fcIndex].id);
+        state.score += 1;
+      }
+      state.fcIndex += 1;
+      state.fcFlipped = false;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_content)
+
+print("Arquivo index.html criado com sucesso.")
