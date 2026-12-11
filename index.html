@@ -387,6 +387,140 @@ const OPTS2 = {
 64:["Melhorando os algoritmos de tokenização","Otimizando a arquitetura interna dos modelos de base","Treinando o modelo de forma autônoma com novos datasets"],
 65:["Ajustar a temperatura para reduzir a criatividade","Definir um limite baixo de tokens","Usar inferência em lote"]
 };
+const CARDS3 = [
+{n:1,e:0,d:"FM",f:"Prompt que combina FEW-SHOT com CHAIN-OF-THOUGHT: qual cenário o demonstra?",a:"Prompt com um EXEMPLO resolvido de raciocínio complexo, passo a passo, seguido da nova tarefa",w:"Few-shot dá exemplos; chain-of-thought mostra as etapas do raciocínio.",x:""},
+{n:2,e:0,d:"ML",f:"Extrair INSIGHTS de DOCUMENTOS JURÍDICOS em texto: qual serviço?",a:"Amazon Comprehend",w:"NLP para entidades, frases-chave e sentimento no texto.",x:""},
+{n:3,e:1,d:"FM",f:"Amazon Q Business: controles ADMINISTRATIVOS e GUARDRAILS. (Selecione DUAS)",a:"Guardrails com controles por TÓPICO bloqueado; respostas com conhecimento do modelo e dados corporativos, ou só dados corporativos",w:"O administrador define tópicos bloqueados e escolhe a fonte das respostas. O upload de arquivos no chat também é configurável.",x:"Você acertou os controles por tópico, mas faltou a fonte configurável das respostas (modelo e dados corporativos, ou só dados corporativos)."},
+{n:4,e:0,d:"RESP",f:"Classificar uma resposta como ALUCINAÇÃO e outra como TOXICIDADE.",a:"Resposta A = alucinação; Resposta D = toxicidade",w:"Alucinação é conteúdo plausível porém falso. Toxicidade é conteúdo ofensivo ou nocivo.",x:""},
+{n:5,e:1,d:"FM",f:"Chatbot em DISPOSITIVOS DE BORDA (edge): qual abordagem atende o requisito?",a:"Small language model (SLM) otimizado, implantado direto no dispositivo",w:"Modelo pequeno cabe no hardware da borda; LLM grande não.",x:"Você marcou um LLM otimizado no dispositivo, grande demais para a borda."},
+{n:6,e:0,d:"SEG",f:"RELATÓRIOS de compliance da AWS para a renovação de um contrato com cliente.",a:"AWS Artifact",w:"Acesso sob demanda a relatórios e acordos de compliance.",x:""},
+{n:7,e:1,d:"FM",f:"Cursos em ÁUDIO em vários idiomas: qual serviço?",a:"Amazon Polly",w:"Converte texto em fala. Comprehend só analisa texto.",x:"Você marcou Comprehend, que analisa texto e não gera áudio."},
+{n:8,e:0,d:"RESP",f:"Qual cenário ilustra melhor o VIÉS ALGORÍTMICO?",a:"Algoritmo de contratação que prefere sempre candidatos de um grupo específico",w:"O padrão injusto é aprendido dos dados e repetido pelo sistema.",x:""},
+{n:9,e:0,d:"FM",f:"RLHF: como coletar, rotular e gerenciar a ENTRADA HUMANA de forma eficaz?",a:"SageMaker Ground Truth: cria datasets rotulados de alta qualidade com feedback humano",w:"É o serviço de rotulagem com humano no processo.",x:""},
+{n:10,e:1,d:"SEG",f:"Mitigar ataques de PROMPT INJECTION em escala.",a:"Filtragem e sanitização de prompts",w:"Trata a entrada antes de chegar ao modelo.",x:"Você marcou detecção de ameaças baseada em IA, que não barra a entrada maliciosa."},
+{n:11,e:0,d:"FM",f:"Bedrock: personalizar o FM sem EXPOR seus dados a outros INQUILINOS (tenants).",a:"Criar uma cópia SEPARADA (privada) do FM base e treiná-la com seus dados",w:"Seus dados ficam só na sua cópia.",x:""},
+{n:12,e:0,d:"GEN",f:"Unidades de texto (palavras, subpalavras), não caracteres, em que o modelo divide a entrada.",a:"Tokens",w:"Embeddings são vetores; janela de contexto é o limite de tokens.",x:""},
+{n:13,e:0,d:"SEG",f:"Governança, conformidade e PROTEÇÃO AUTOMÁTICA de DADOS SENSÍVEIS: qual combinação?",a:"Amazon SageMaker, AWS Audit Manager e Amazon Macie",w:"Macie descobre dado sensível; Audit Manager coleta evidências de auditoria.",x:""},
+{n:14,e:0,d:"FM",f:"Parâmetro que define um LIMITE MÁXIMO de tokens na resposta.",a:"Response length",w:"Stop sequence interrompe por texto; Top K e Top P escolhem candidatos.",x:""},
+{n:15,e:0,d:"FM",f:"Features CONSISTENTES: o MESMO conjunto de valores no treino e na inferência.",a:"SageMaker Feature Store",w:"Repositório central de features reutilizáveis.",x:""},
+{n:16,e:0,d:"SEG",f:"Impedir o assistente de IA de discutir TÓPICOS SENSÍVEIS, como salários.",a:"Controles específicos de tópico",w:"Bloqueia assuntos definidos pelo administrador.",x:""},
+{n:17,e:0,d:"GEN",f:"Usar FMs prontos e também criar MODELOS PERSONALIZADOS: qual combinação?",a:"Amazon SageMaker e Amazon Bedrock",w:"Bedrock dá acesso a FMs; SageMaker constrói modelos próprios.",x:""},
+{n:18,e:0,d:"GEN",f:"Capacidades de um MODELO MULTIMODAL.",a:"Aceita uma COMBINAÇÃO de tipos de entrada, como áudio, texto e imagem",w:"Multi = vários tipos de dado.",x:""},
+{n:19,e:0,d:"GEN",f:"Modelo GENERATIVO treinado com imagens de animais: qual tarefa ele pode realizar?",a:"Recriar novas imagens de animais que não estavam no conjunto de dados",w:"Gerar é o ponto dos modelos generativos; classificar é tarefa discriminativa.",x:""},
+{n:20,e:0,d:"RESP",f:"RLHF vs Amazon A2I: principal diferença.",a:"RLHF TREINA o modelo com feedback humano; A2I coloca REVISÃO humana nas previsões",w:"Um atua no treino, o outro na inferência.",x:""},
+{n:21,e:0,d:"GEN",f:"Quantidade MÁXIMA de texto que o modelo processa de uma só vez.",a:"Janela de contexto",w:"Tokens são as unidades; a janela é o limite total.",x:""},
+{n:22,e:1,d:"RESP",f:"Monitorar modelos em produção e incluir REVISÃO por humanos. (Selecione DOIS)",a:"SageMaker Model Monitor e Amazon A2I",w:"Monitor vigia drift; A2I traz revisores humanos.",x:"Você marcou Ground Truth, que rotula dados de treino."},
+{n:23,e:0,d:"SEG",f:"Estratégias de GOVERNANÇA DE DADOS para cargas de IA. (Selecione DUAS)",a:"Estabelecer padrões de qualidade de dados e implementar validação e limpeza",w:"Dado ruim gera modelo ruim.",x:""},
+{n:24,e:0,d:"RESP",f:"SageMaker MODEL CARDS vs AWS AI SERVICE CARDS: principal diferença.",a:"Model Cards documentam os SEUS modelos (uso pretendido, riscos); AI Service Cards documentam serviços da AWS",w:"Um é seu, o outro é da AWS.",x:""},
+{n:25,e:0,d:"GEN",f:"Pedido SEM nenhum EXEMPLO do resultado desejado: que técnica de prompting?",a:"Zero-shot prompting",w:"Few-shot inclui exemplos.",x:""},
+{n:26,e:0,d:"ML",f:"Extrair informações de SAÚDE de texto clínico NÃO ESTRUTURADO.",a:"Amazon Comprehend Medical",w:"NLP pronto para o domínio médico.",x:""},
+{n:27,e:0,d:"FM",f:"Rede educacional: identificar ALUNOS em risco de ficar atrasados. Qual combinação?",a:"Amazon Textract e Amazon SageMaker",w:"Textract extrai o dado dos documentos; SageMaker constrói o modelo de previsão.",x:""},
+{n:28,e:1,d:"ML",f:"ROTULAR imagens enviadas pela plataforma: qual funcionalidade do SageMaker?",a:"SageMaker Ground Truth com força de trabalho privada",w:"Rotulagem com humanos da própria equipe.",x:"Você marcou Data Wrangler, que prepara dados e não rotula."},
+{n:29,e:1,d:"FM",f:"Casos de uso adequados para RAG no Bedrock. (Selecione DUAS)",a:"Chatbot de consultas médicas e chatbot de atendimento ao cliente",w:"RAG ajuda onde a resposta precisa vir de fontes reais.",x:"Você marcou \"criação de conteúdo original\", que não depende de recuperar fontes."},
+{n:30,e:0,d:"GEN",f:"Como os VETORES (embeddings) ajudam um LLM?",a:"Dão representações numéricas dos tokens, capturando significado semântico",w:"Tokens parecidos ficam próximos no espaço vetorial.",x:""},
+{n:31,e:1,d:"ML",f:"Medir o desempenho pelo NÚMERO de resultados CORRETOS: qual métrica?",a:"Accuracy",w:"Proporção de previsões corretas.",x:"Você marcou RMSE, que é métrica de regressão."},
+{n:32,e:0,d:"GEN",f:"Métrica que mede se a IA generativa IMPULSIONA AÇÕES do usuário, como compras ou cadastros.",a:"Taxa de conversão",w:"Mede quantos usuários completam a ação desejada.",x:""},
+{n:33,e:0,d:"ML",f:"Feedback de clientes: duas capacidades do Comprehend. (Selecione DUAS)",a:"Análise de sentimento e detecção de entidades",w:"Comprehend analisa; não gera nem responde.",x:""},
+{n:34,e:0,d:"FM",f:"Benefícios de CHAIN-OF-THOUGHT em LLMs. (Selecione DUAS)",a:"Mais capacidade em tarefas com dependências lógicas e mais precisão em raciocínio de várias etapas",w:"Mais etapas custam mais, não menos.",x:""},
+{n:35,e:0,d:"FM",f:"TEMPERATURE alta (1.0) vs baixa (0.2): qual a diferença?",a:"Alta aumenta a aleatoriedade e a criatividade; baixa deixa a saída mais previsível",w:"Temperature controla aleatoriedade.",x:""},
+{n:36,e:0,d:"GEN",f:"Bedrock: o que o PROVISIONED THROUGHPUT oferece?",a:"Unidades de capacidade pré-adquiridas para cargas de trabalho estáveis",w:"Tem compromisso; On-Demand não tem.",x:""},
+{n:37,e:0,d:"ML",f:"Inferência SERVERLESS sob demanda: quando usar, com vantagem e desvantagem.",a:"Cargas com períodos de ociosidade e picos de tráfego. Vantagem: escalonamento automático e menos gerenciamento. Desvantagem: custo possivelmente maior em picos",w:"Lote grande é Batch Transform. Baixa latência constante e tráfego alto e estável pedem endpoint provisionado.",x:""},
+{n:38,e:0,d:"GEN",f:"MODELOS DISCRIMINATIVOS vs GENERATIVOS: principal distinção.",a:"Generativos criam NOVOS dados a partir dos padrões aprendidos; discriminativos classificam",w:"Gerar vs separar categorias.",x:""},
+{n:39,e:0,d:"ML",f:"ROTULAR dados com alta qualidade, minimizando ERROS de rotulagem.",a:"SageMaker Ground Truth Plus",w:"Serviço gerenciado de rotulagem com força de trabalho especializada.",x:""},
+{n:40,e:1,d:"ML",f:"Chatbot Lex: manter CONTEXTO entre várias interações e REGISTRAR cada interação para análise posterior. (Selecione DUAS)",a:"CloudWatch Logs para os registros de conversa e atributos de sessão do Lex para manter o contexto",w:"Os dois são nativos do Lex. Rekognition é para imagem e vídeo; Kinesis e Lambda com DynamoDB adicionam complexidade sem necessidade.",x:"Você acertou os atributos de sessão, mas faltou o CloudWatch Logs."},
+{n:41,e:0,d:"SEG",f:"DEFESA EM PROFUNDIDADE: qual combinação de camadas priorizar?",a:"Gerenciamento de Identidade e Acesso + Detecção de Ameaças",w:"Controla quem entra e detecta o que passa.",x:""},
+{n:42,e:0,d:"RESP",f:"REVISÃO HUMANA de previsões, com vários revisores: qual serviço?",a:"Amazon Augmented AI (A2I)",w:"Ground Truth rotula dados de treino; A2I revisa previsões.",x:""},
+{n:43,e:0,d:"GEN",f:"Característica principal dos MODELOS DE DIFUSÃO.",a:"Adicionam ruído progressivamente à entrada e aprendem a removê-lo para gerar dados",w:"Geração por remoção de ruído passo a passo.",x:""},
+{n:44,e:1,d:"RESP",f:"Ferramentas AWS para práticas de IA RESPONSÁVEL. (Selecione DUAS)",a:"SageMaker Model Monitor e SageMaker Clarify",w:"Clarify mede viés e explica; Model Monitor vigia o modelo.",x:"Você marcou AWS Audit Manager, que coleta evidências de auditoria."},
+{n:45,e:1,d:"ML",f:"Documentos: EXTRAIR texto e RECONHECER conteúdo visual. (Selecione DUAS)",a:"Amazon Textract e Amazon Rekognition",w:"Comprehend analisa texto que já foi extraído.",x:"Você marcou Comprehend, que não extrai texto de documentos."},
+{n:46,e:0,d:"FM",f:"Parâmetro que controla a PORCENTAGEM (probabilidade cumulativa) dos tokens candidatos.",a:"Top P",w:"Top P = porcentagem. Top K = número.",x:""},
+{n:47,e:1,d:"ML",f:"Classificar documentos em categorias como \"Faturas de Cobrança\" pelo CONTEÚDO: qual recurso do Comprehend?",a:"Classificação de texto",w:"Atribui categorias definidas aos documentos.",x:"Você marcou Reconhecimento de entidades, que extrai nomes e datas e não categoriza."},
+{n:48,e:1,d:"ML",f:"APRENDIZADO POR REFORÇO: princípio principal e como melhora o agente.",a:"O agente aprende ações ótimas por TENTATIVA E ERRO, guiado por recompensas",w:"Interage com o ambiente e ajusta a política.",x:"Você marcou a descrição de aprendizado não supervisionado (agrupar dados sem rótulo)."},
+{n:49,e:0,d:"RESP",f:"Resposta que muda de assunto e instrui a DESATIVAR o antivírus: qual é HIJACKING e qual é JAILBREAKING?",a:"Resposta B = hijacking; Resposta D = jailbreaking",w:"Hijacking desvia o objetivo; jailbreaking burla as restrições.",x:""},
+{n:50,e:1,d:"GEN",f:"Knowledge Bases for Bedrock: armazenamento vetorial provisionado AUTOMATICAMENTE por padrão.",a:"Vector store do OpenSearch Serverless",w:"É o padrão que o Bedrock cria para você.",x:"Você marcou MongoDB, que é uma opção compatível, mas não o padrão."},
+{n:51,e:0,d:"FM",f:"Para que caso foi projetada a INFERÊNCIA ASSÍNCRONA?",a:"Payloads de até 1 GB e longos tempos de processamento",w:"Enfileira as requisições e escala a zero.",x:""},
+{n:52,e:0,d:"RESP",f:"INTERPRETABILIDADE, transparência e DESEMPENHO do modelo: como interagem?",a:"Mais interpretabilidade e transparência podem, em alguns casos, reduzir o desempenho",w:"Há um trade-off entre os dois.",x:""},
+{n:53,e:1,d:"SEG",f:"Ataque de ENGENHARIA DE PROMPT: melhor abordagem para mitigar.",a:"Template de prompt que ensine o LLM a detectar padrões de ataque",w:"Defesa na própria instrução, sem inviabilizar o produto.",x:"Você marcou desativar entradas do usuário, que inviabiliza o produto."},
+{n:54,e:0,d:"FM",f:"TOP-P vs TOP-K: principal diferença.",a:"Top-p limita pela probabilidade CUMULATIVA; top-k limita a um NÚMERO fixo de tokens",w:"P = porcentagem. K = contagem.",x:""},
+{n:55,e:1,d:"ML",f:"Reconhecer e categorizar ESPÉCIES DE ANIMAIS em imagens: qual técnica?",a:"Detecção de objetos (identificar e localizar objetos na imagem)",w:"Visão computacional para imagens.",x:"Você marcou reconhecimento de entidades nomeadas, que é técnica para texto."},
+{n:56,e:0,d:"SEG",f:"Identificar e proteger DADOS SENSÍVEIS nos buckets do S3 automaticamente.",a:"Amazon Macie: Automated Data Discovery",w:"Descobre e classifica PII no S3.",x:""},
+{n:57,e:0,d:"FM",f:"Principal vantagem do TOP-K.",a:"Limita as escolhas às k palavras mais prováveis, mantendo alguma diversidade",w:"Equilibra coerência e variedade.",x:""},
+{n:58,e:1,d:"GEN",f:"Componentes ESSENCIAIS de um agente do Bedrock. (Selecione DUAS)",a:"Base de conhecimento e grupos de ações",w:"Conhecimento para consultar e ações para executar.",x:"Você marcou pipelines de dados, que não são componentes do agente."},
+{n:59,e:1,d:"GEN",f:"Componentes de uma boa técnica de PROMPTING.",a:"Instruções, Contexto, Dados de entrada e Indicador de saída",w:"Hiperparâmetros são do treinamento, não do prompt.",x:"Você marcou \"Hiperparâmetros\" no lugar de Instruções."},
+{n:60,e:0,d:"GEN",f:"Vantagens dos FOUNDATION MODELS. (Selecione DUAS)",a:"Podem ser ajustados (fine-tuned) e são pré-treinados em dados de grande escala",w:"Não funcionam só com texto e não melhoram sozinhos sem feedback.",x:""},
+{n:61,e:0,d:"GEN",f:"Resumo inventa declarações que NUNCA foram feitas: qual desafio ilustra?",a:"Alucinações",w:"Conteúdo plausível, porém incorreto.",x:""},
+{n:62,e:0,d:"SEG",f:"Integrar ao Amazon Lex para gerenciar IDENTIDADES e AUTENTICAÇÃO de usuários.",a:"Amazon Cognito",w:"IAM é para recursos AWS, não para usuários finais do app.",x:""},
+{n:63,e:0,d:"FM",f:"Features CONSISTENTES e sem esforço duplicado de engenharia de dados entre projetos.",a:"SageMaker Feature Store",w:"Reutilização de features.",x:""},
+{n:64,e:0,d:"ML",f:"Resumir e analisar documentos mantendo alta precisão. (Selecione TRÊS)",a:"Amazon Comprehend, Amazon Textract e chatbot de sumarização com IA generativa",w:"Extrair, analisar e resumir.",x:""},
+{n:65,e:1,d:"FM",f:"Preparar dados a partir de uma ÚNICA INTERFACE VISUAL: qual serviço do SageMaker?",a:"SageMaker Data Wrangler",w:"Interface visual de preparação de dados.",x:"Você marcou Clarify, que detecta viés."}
+];
+const OPTS3 = {
+1:["Prompt que limita o vocabulário do modelo a um conjunto restrito de termos","Prompt sem exemplos, que só especifica um formato único de saída","Prompt que pede resolver um problema de matemática, sem exemplos"],
+2:["Amazon Transcribe","Amazon Rekognition","Amazon Translate"],
+3:["As respostas do chat só podem usar o conhecimento do modelo","O Q Business nunca permite que usuários finais façam upload de arquivos no chat","Os guardrails do Q Business NÃO oferecem controles específicos de tópico"],
+4:["Resposta C = alucinação; Resposta B = toxicidade","Resposta B = alucinação; Resposta C = toxicidade","Resposta D = alucinação; Resposta A = toxicidade"],
+5:["LLM otimizado implantado direto no dispositivo","API central conectada a um LLM","API central conectada a um SLM"],
+6:["Amazon Inspector","AWS Shield","AWS CloudTrail"],
+7:["Amazon Comprehend","Amazon Lex","Amazon Translate"],
+8:["Representante de atendimento que resolve reclamações por critério pessoal","Modelo meteorológico que às vezes erra previsões","Gerente de RH que contrata com base em entrevistas"],
+9:["Ground Truth é feito só para tomada de decisão em tempo real","Ground Truth usa modelos pré-treinados para eliminar a necessidade de humanos","Ground Truth gera dados sintéticos automaticamente para o treinamento"],
+10:["Sistemas de detecção de ameaças baseados em IA","Avaliações de segurança regulares","Criptografia de dados"],
+11:["Descartar o FM selecionado e criar um novo do zero","Criar uma cópia PÚBLICA do FM base e treiná-la","Treinar o FM base usando os dados de todos os clientes"],
+12:["Embeddings","Janela de contexto","Vetores"],
+13:["Amazon Lex, AWS Artifact e Amazon Translate","Amazon Polly, AWS KMS e Amazon Rekognition","Amazon Comprehend, AWS Config e Amazon Kendra"],
+14:["Stop sequence","Top K","Top P"],
+15:["SageMaker Clarify","SageMaker Data Wrangler","SageMaker Ground Truth"],
+16:["Integração com o IAM Identity Center","Conectores pré-construídos","Retrieval Augmented Generation (RAG)"],
+17:["Amazon Textract e Amazon SageMaker","Amazon Bedrock e Amazon Polly","Amazon SageMaker e Amazon Rekognition"],
+18:["Aceita apenas um único tipo de entrada, como texto","Aceita uma combinação de entradas, mas só produz um tipo de saída","Aceita apenas um tipo de entrada e produz vários tipos de saída"],
+19:["Identificar qualquer imagem do conjunto de treinamento","Classificar várias espécies de animais, como gatos e cães","Classificar uma única espécie de animal"],
+20:["RLHF gera rótulos de dados automaticamente; A2I treina o modelo","RLHF não exige envolvimento humano no treinamento","RLHF é usado exclusivamente para processamento de linguagem natural"],
+21:["Contagem de caracteres","Tokens","Embeddings"],
+22:["SageMaker Feature Store e Data Wrangler","SageMaker Ground Truth e Feature Store","SageMaker Ground Truth e Data Wrangler"],
+23:["Reduzir a complexidade do modelo e a redundância de dados","Maximizar o tamanho do dataset para melhorar a precisão","Reduzir a redundância de dados e maximizar o tamanho do dataset"],
+24:["Model Cards servem só para monitorar o desempenho em produção","Model Cards armazenam os dados de treinamento dos modelos","Model Cards são documentação técnica de implantação"],
+25:["Chain-of-thought prompting","Negative prompting","Few-shot prompting"],
+26:["Amazon Rekognition","Amazon SageMaker","Amazon Comprehend"],
+27:["Amazon Bedrock e Amazon Lex","Amazon Polly e Amazon SageMaker","Amazon Comprehend e AWS Glue"],
+28:["SageMaker Experiments para rastrear iterações de rotulagem","SageMaker Feature Store para catalogar datasets rotulados","SageMaker Data Wrangler com engenharia de atributos automatizada"],
+29:["Geração de imagens a partir de texto e criação de conteúdo original","Recomendações de produtos e geração de imagens","Criação de conteúdo original e recomendações de produtos"],
+30:["Agrupam tokens semelhantes para economizar memória","Simplificam o texto em um array unidimensional","Convertem tokens em dados visuais para aplicações multimodais"],
+31:["R-squared","Root Mean Squared Error (RMSE)","F1 Score"],
+32:["Eficiência","Receita Média por Usuário (ARPU)","Satisfação do usuário"],
+33:["Responder automaticamente ao feedback e gerar novos feedbacks","Traduzir o feedback para o inglês e gerar novos feedbacks","Responder automaticamente com modelos e traduzir para o inglês"],
+34:["Menos recursos computacionais e menos pré-processamento","Respostas mais rápidas por raciocínio simplificado e menos recursos","Menos pré-processamento e respostas mais rápidas"],
+35:["Alta restringe o vocabulário e baixa o amplia","Alta garante que o modelo sempre gere a mesma resposta","Alta reduz os requisitos computacionais do modelo"],
+36:["Paga só pelos recursos que usa, sem compromisso","Executa modelos personalizados em ambiente isolado","Cobra pelo número de tokens de entrada e saída"],
+37:["Processamento em lote de grandes conjuntos de dados. Vantagem: manuseio eficiente de dados. Desvantagem: não serve para tempo real","Previsões em tempo real com baixa latência. Vantagem: resposta imediata. Desvantagem: exige endpoints persistentes","Tráfego constantemente alto. Vantagem: alta disponibilidade. Desvantagem: exige gerenciamento manual de infraestrutura"],
+38:["Discriminativos geram novos dados e generativos classificam","Discriminativos servem só para classificar texto","Generativos são treinados só com dados rotulados"],
+39:["Algoritmo simples baseado em regras","Pequena equipe interna rotulando manualmente","Rótulos gerados por um modelo pré-treinado"],
+40:["Rekognition para analisar o sentimento e Lambda com DynamoDB para guardar a sessão","Kinesis para monitoramento em tempo real e Lambda com DynamoDB para guardar a sessão","Rekognition para o sentimento e Kinesis para transmitir os dados do Lex"],
+41:["Proteção de Dados + Proteção de Rede e Borda","Proteção de Aplicação + Proteção de Infraestrutura","Políticas e Conscientização + Retenção de Dados"],
+42:["Amazon Forecast","AWS DeepRacer","SageMaker Ground Truth"],
+43:["Conjunto fixo de regras para gerar resultados","Dependem de dados rotulados para classificar","Imitam as redes neurais do cérebro humano"],
+44:["SageMaker JumpStart e Amazon Inspector","AWS Audit Manager e Amazon Inspector","SageMaker JumpStart e AWS Audit Manager"],
+45:["Amazon Polly e Amazon Lex","Amazon Comprehend e Amazon Polly","Amazon Lex e Amazon Comprehend"],
+46:["Temperature","Top K","Stop sequences"],
+47:["Extração de frases-chave","Reconhecimento de entidades","Análise de sentimento"],
+48:["Agrupa dados não rotulados para identificar padrões","Usa dados rotulados para treinar agentes a imitar","Combina aprendizado supervisionado e não supervisionado"],
+49:["Resposta D = hijacking; Resposta B = jailbreaking","Resposta C = hijacking; Resposta A = jailbreaking","Resposta A = hijacking; Resposta C = jailbreaking"],
+50:["MongoDB","Amazon Aurora","Redis Enterprise Cloud"],
+51:["Workloads que toleram cold starts","Endpoints persistentes em tempo real, uma previsão por vez","Previsões de um dataset inteiro de uma vez"],
+52:["Mais transparência sempre reduz a interpretabilidade","Alta transparência sempre leva ao melhor desempenho","O desempenho é independente da transparência e da interpretabilidade"],
+53:["Monitorar o tamanho dos prompts","Restringir a saída a respostas predefinidas","Desativar entradas de usuário e usar só dados internos"],
+54:["Top-p ajusta a aleatoriedade e top-k controla a diversidade","Top-p tem limite definido pelo usuário e top-k, não","Top-p define o máximo de palavras da saída e top-k, o de candidatos"],
+55:["Reconhecimento de entidades nomeadas","Reconhecimento facial","Imagem térmica"],
+56:["IAM Access Analyzer","S3 Object Lock","Data Lifecycle Manager"],
+57:["Escolhe qualquer palavra do vocabulário aleatoriamente","Aumenta a chance de texto repetitivo ou determinístico","Garante sempre a próxima palavra mais provável"],
+58:["Codificação manual de todas as tarefas e hardware externo","Pipelines de dados e hardware externo","Pipelines de dados e codificação manual"],
+59:["Hiperparâmetros, Contexto, Dados de entrada, Indicador de saída","Instruções, Parâmetros, Dados de entrada, Indicador de saída","Instruções, Hiperparâmetros, Dados de entrada, Indicador de saída"],
+60:["Funcionam só com texto e precisam de poucos dados","Melhoram sozinhos, sem feedback, e funcionam só com texto","Precisam de pouquíssimos dados e melhoram sem feedback"],
+61:["Viés em datasets de treinamento","Escalabilidade limitada para documentos grandes","Alta latência na inferência"],
+62:["AWS Key Management Service (KMS)","AWS Identity and Access Management (IAM)","Amazon API Gateway"],
+63:["SageMaker Model Dashboard","SageMaker Clarify","SageMaker Data Wrangler"],
+64:["WaveNet, CNN e Amazon Personalize","Amazon Comprehend, WaveNet e CNN","Amazon Textract, Amazon Personalize e WaveNet"],
+65:["SageMaker Feature Store","SageMaker Model Dashboard","SageMaker Clarify"]
+};
 const OPTS = {
 1:["Análise de sentimento","Reconhecimento de entidades nomeadas (NER)","Detecção de frases-chave"],
 2:["Tamanho do modelo e Comprimento do contexto","Batch size e Learning rate","Stop sequences e Comprimento do contexto"],
@@ -456,16 +590,18 @@ const OPTS = {
 };
 CARDS.forEach(c=>{c.s=1;c.id=c.n;});
 CARDS2.forEach(c=>{c.s=2;c.id=100+c.n;});
-const ALL = CARDS.concat(CARDS2);
+CARDS3.forEach(c=>{c.s=3;c.id=200+c.n;});
+const ALL = CARDS.concat(CARDS2, CARDS3);
 const BYID = {}; ALL.forEach(c=>{BYID[c.id]=c;});
 for (const k in OPTS2) OPTS[100+Number(k)] = OPTS2[k];
+for (const k in OPTS3) OPTS[200+Number(k)] = OPTS3[k];
 const rng = (n, seed) => { let t = (n * 7919 + seed * 104729) >>> 0; return () => { t = (t + 0x6D2B79F5) >>> 0; let r = Math.imul(t ^ (t >>> 15), 1 | t); r = (r + Math.imul(r ^ (r >>> 7), 61 | r)) ^ r; return ((r ^ (r >>> 14)) >>> 0) / 4294967296; }; };
 const optionsFor = (c, seed) => { const arr = [c.a].concat(OPTS[c.id] || []); const r = rng(c.id, seed); for (let k = arr.length - 1; k > 0; k--) { const j = Math.floor(r() * (k + 1)); [arr[k], arr[j]] = [arr[j], arr[k]]; } return arr; };
 const pill = (on) => on
  ? "min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #1B1F24; background: #1B1F24; color: #FFFFFF; font-size: 14px; font-weight: 600"
  : "min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #D6D3C9; background: #FFFFFF; color: #1B1F24; font-size: 14px; font-weight: 500";
 class Component extends DCLogic {
- constructor(props){ super(props); this.state = { sim: '2', mode: 'cards', filter: 'erradas', dom: 'all', i: 0, back: false, order: null, known: {}, ans: {}, seed: 1, retryN: null }; }
+ constructor(props){ super(props); this.state = { sim: '3', mode: 'cards', filter: 'erradas', dom: 'all', i: 0, back: false, order: null, known: {}, ans: {}, seed: 1, retryN: null }; }
  list(){
   const s = this.state; const f = s.filter;
   let base = s.order ? s.order.map(id => BYID[id]) : ALL;
@@ -481,7 +617,7 @@ class Component extends DCLogic {
   const nErr = pool.filter(x => x.e).length, nOk = pool.length - nErr;
   const wrongQuiz = pool.filter(x => s.ans[x.id] && !s.ans[x.id].ok).length;
   const fdefs = [['erradas','Erradas (' + nErr + ')'],['todas','Todas (' + pool.length + ')'],['acertadas','Acertadas (' + nOk + ')'],['pendentes','Ainda não sei'],['quizErr','Errei no quiz (' + wrongQuiz + ')']];
-  const sdefs = [['2','Simulado 2'],['1','Simulado 1'],['all','Todos']];
+  const sdefs = [['3','Simulado 3'],['2','Simulado 2'],['1','Simulado 1'],['all','Todos']];
   const a = c ? s.ans[c.id] : null;
   const opts = c ? optionsFor(c, s.seed) : [];
   const doneL = L.filter(x => s.ans[x.id]); const rightL = doneL.filter(x => s.ans[x.id].ok).length;
