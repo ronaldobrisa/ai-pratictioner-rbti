@@ -55,6 +55,7 @@ button:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
 <button type="button" onClick="{{p.pick}}" style="{{p.style}}">{{p.label}}</button>
 </sc-for>
 </div>
+<sc-if value="{{notProva}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center">
 <span style="font-size: 13px; font-weight: 600; color: #4B5158; width: 72px">Mostrar</span>
 <sc-for list="{{filters}}" as="p" hint-placeholder-count="4">
@@ -67,7 +68,67 @@ button:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
 <button type="button" onClick="{{p.pick}}" style="{{p.style}}">{{p.label}}</button>
 </sc-for>
 </div>
+</sc-if>
 </div>
+
+<sc-if value="{{isProva}}" hint-placeholder-val="{{ false }}">
+<section style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 20px; box-shadow: 0 1px 2px rgba(27,31,36,0.06), 0 8px 24px rgba(27,31,36,0.06); padding: 28px 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+<sc-if value="{{pStart}}" hint-placeholder-val="{{ true }}">
+<div style="display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700">{{pv.startTitle}}</p>
+<p style="margin: 0; font-size: 16px; line-height: 1.55; color: #2C3137">{{pv.startText}}</p>
+<sc-if value="{{pv.canStart}}" hint-placeholder-val="{{ true }}">
+<div><button type="button" onClick="{{pv.start}}" style="min-height: 48px; padding: 0 26px; border-radius: 10px; border: 0; background: #1B1F24; color: #FFFFFF; font-size: 16px; font-weight: 700">Iniciar prova</button></div>
+</sc-if>
+</div>
+</sc-if>
+<sc-if value="{{pDone}}" hint-placeholder-val="{{ false }}">
+<div style="{{pv.verdictBox}}">
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 34px; font-weight: 700">{{pv.verdict}}</p>
+<p style="margin: 0; font-size: 18px; font-weight: 600">{{pv.scoreLine}}</p>
+<p style="margin: 0; font-size: 14px">{{pv.detailLine}}</p>
+<div><button type="button" onClick="{{pv.reset}}" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #1B1F24; background: #FFFFFF; color: #1B1F24; font-size: 15px; font-weight: 600">Nova tentativa</button></div>
+</div>
+</sc-if>
+<sc-if value="{{pQ}}" hint-placeholder-val="{{ false }}">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px">
+<span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 18px">{{pv.qTitle}}</span>
+<span style="font-size: 14px; color: #4B5158">{{pv.progress}}</span>
+<sc-if value="{{pRunning}}" hint-placeholder-val="{{ true }}">
+<span style="{{pv.timerStyle}}">⏱ {{pv.timer}}</span>
+</sc-if>
+</div>
+<p style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; line-height: 1.35; font-weight: 500">{{pv.f}}</p>
+<div role="group" aria-label="Alternativas" style="display: flex; flex-direction: column; gap: 8px">
+<sc-for list="{{pv.opts}}" as="o" hint-placeholder-count="4">
+<button type="button" onClick="{{o.pick}}" style="{{o.style}}"><span style="{{o.letterStyle}}">{{o.letter}}</span><span style="flex: 1">{{o.label}}</span><span style="{{o.markStyle}}">{{o.mark}}</span></button>
+</sc-for>
+</div>
+<sc-if value="{{pDone}}" hint-placeholder-val="{{ false }}">
+<div style="background: #F7F6F1; border-radius: 12px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<p style="margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #9A3412">Por que as outras estão erradas</p>
+<sc-for list="{{pv.wrongs}}" as="x" hint-placeholder-count="3">
+<p style="margin: 0; font-size: 14px; line-height: 1.45; color: #2C3137"><strong>✗ {{x.t}}</strong> — {{x.n}}</p>
+</sc-for>
+</div>
+</sc-if>
+<div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center; border-top: 1px solid #ECEAE3; padding-top: 16px">
+<div style="display: flex; gap: 8px">
+<button type="button" onClick="{{pv.prev}}" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D6D3C9; background: #FFFFFF; color: #1B1F24; font-size: 15px; font-weight: 600">← Anterior</button>
+<button type="button" onClick="{{pv.next}}" style="min-height: 44px; padding: 0 18px; border-radius: 10px; border: 1px solid #D6D3C9; background: #FFFFFF; color: #1B1F24; font-size: 15px; font-weight: 600">Próximo →</button>
+</div>
+<sc-if value="{{pRunning}}" hint-placeholder-val="{{ true }}">
+<button type="button" onClick="{{pv.finish}}" style="{{pv.finishStyle}}">{{pv.finishLabel}}</button>
+</sc-if>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<sc-for list="{{pv.chips}}" as="c" hint-placeholder-count="35">
+<button type="button" aria-label="{{c.aria}}" onClick="{{c.pick}}" style="{{c.style}}">{{c.n}}</button>
+</sc-for>
+</div>
+</sc-if>
+</section>
+</sc-if>
 
 <sc-if value="{{hasCard}}" hint-placeholder-val="{{ true }}">
 <section aria-live="polite" style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 20px; box-shadow: 0 1px 2px rgba(27,31,36,0.06), 0 8px 24px rgba(27,31,36,0.06); padding: 28px 32px; min-height: 340px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
@@ -170,6 +231,7 @@ button:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
 <section style="background: #FFFFFF; border: 1px solid #E2E0D8; border-radius: 20px; padding: 40px; text-align: center; font-size: 16px; color: #4B5158">Nenhum cartão neste filtro. Troque o domínio ou mostre todas as questões.</section>
 </sc-if>
 
+<sc-if value="{{notProva}}" hint-placeholder-val="{{ true }}">
 <div style="display: flex; flex-direction: column; gap: 10px">
 <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center; font-size: 13px; color: #4B5158">
 <span style="font-weight: 600">Ir para a questão</span>
@@ -190,6 +252,7 @@ button:focus-visible{outline:3px solid #2563EB;outline-offset:2px}
 </sc-for>
 </div>
 </div>
+</sc-if>
 
 </div>
 </div>
@@ -1015,7 +1078,10 @@ const pill = (on) => on
  ? "min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #1B1F24; background: #1B1F24; color: #FFFFFF; font-size: 14px; font-weight: 600"
  : "min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid #D6D3C9; background: #FFFFFF; color: #1B1F24; font-size: 14px; font-weight: 500";
 class Component extends DCLogic {
- constructor(props){ super(props); this.state = { sim: '4', mode: 'cards', filter: 'erradas', dom: 'all', i: 0, back: false, order: null, known: {}, ans: {}, seed: 1, retryN: null }; }
+ constructor(props){ super(props); this.state = { sim: '4', mode: 'cards', filter: 'erradas', dom: 'all', i: 0, back: false, order: null, known: {}, ans: {}, seed: 1, retryN: null, prova: null, now: 0 }; }
+ startProva() { if (this.state.sim === 'all') return; if (this._iv) clearInterval(this._iv); const t = Date.now(); this.setState({ prova: { sim: this.state.sim, start: t, end: null, ans: {}, i: 0, confirm: false }, now: t }); this._iv = setInterval(() => { const P = this.state.prova; if (!P || P.end) { clearInterval(this._iv); return; } const n = Date.now(); if (n - P.start >= 90 * 60 * 1000) this.finishProva(); else this.setState({ now: n }); }, 1000); }
+ finishProva() { const P = this.state.prova; if (!P || P.end) return; if (this._iv) clearInterval(this._iv); this.setState({ prova: Object.assign({}, P, { end: Math.min(Date.now(), P.start + 90 * 60 * 1000), i: 0, confirm: false }) }); }
+ resetProva() { if (this._iv) clearInterval(this._iv); this.setState({ prova: null }); }
  list(){
   const s = this.state; const f = s.filter;
   let base = s.order ? s.order.map(id => BYID[id]) : ALL;
@@ -1038,9 +1104,68 @@ class Component extends DCLogic {
   const ansBox = (bg, fg, bd) => 'display: flex; flex-direction: column; gap: 10px; background: ' + bg + '; color: ' + fg + '; border: 1px solid ' + bd + '; border-radius: 12px; padding: 14px 18px';
   const ddefs = [['all','Todos']].concat(Object.keys(DOMS).map(k => [k, DOMS[k]]));
   const known = c ? !!s.known[c.id] : false;
+ const prova = s.mode === 'prova';
+ const DUR = 90 * 60 * 1000;
+ const P = s.prova; const psim = P ? P.sim : s.sim;
+ const ppool = psim === 'all' ? [] : ALL.filter(x => x.s === +psim); const pn = ppool.length;
+ const pdone = !!(P && P.end);
+ const elapsed = P ? Math.min(DUR, (P.end || s.now || P.start) - P.start) : 0;
+ const remain = DUR - elapsed;
+ const mmss = ms => { const t = Math.floor(ms / 1000); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+ const pi = P ? Math.min(P.i, Math.max(pn - 1, 0)) : 0; const pc = P ? ppool[pi] : null;
+ const popts = pc ? optionsFor(pc, 11) : [];
+ const isRight = x => P && P.ans[x.id] !== undefined && optionsFor(x, 11)[P.ans[x.id]] === x.a;
+ const pright = P ? ppool.filter(isRight).length : 0;
+ const panswered = P ? ppool.filter(x => P.ans[x.id] !== undefined).length : 0;
+ const ppct = pn ? pright / pn : 0; const ppass = ppct >= 0.7;
+ const pneed = Math.ceil(pn * 0.7);
+ const pgo = (j) => { if (!P || !pn) return; this.setState({ prova: Object.assign({}, P, { i: (j + pn) % pn }) }); };
+ const pv = {
+  startTitle: psim === 'all' ? 'Escolha um simulado' : 'Prova do Simulado ' + psim,
+  startText: psim === 'all' ? 'Selecione um simulado na linha acima para fazer a prova cronometrada.' : pn + ' questões, 1h30 de duração, sem feedback até finalizar. Aprovação com 70% ou mais (' + pneed + ' de ' + pn + ' acertos).',
+  canStart: psim !== 'all' && pn > 0,
+  start: () => this.startProva(),
+  verdict: pdone ? (ppass ? 'APROVADO' : 'REPROVADO') : '',
+  verdictBox: 'display: flex; flex-direction: column; gap: 8px; border-radius: 16px; padding: 20px 24px; border: 2px solid ' + (ppass ? '#15803D' : '#C2410C') + '; background: ' + (ppass ? '#E6F4EA' : '#FFF4EC') + '; color: ' + (ppass ? '#14532D' : '#7C2D12'),
+  scoreLine: pdone ? pright + ' de ' + pn + ' certas · ' + (Math.round(ppct * 1000) / 10).toString().replace('.', ',') + '% (mínimo 70% = ' + pneed + ' acertos)' : '',
+  detailLine: pdone ? 'Tempo usado: ' + mmss(elapsed) + ' de 90:00 · sem resposta: ' + (pn - panswered) : '',
+  reset: () => this.resetProva(),
+  qTitle: pc ? 'Simulado ' + pc.s + ' · Questão ' + pc.n : '',
+  progress: pdone ? 'Revisão' : panswered + ' de ' + pn + ' respondidas',
+  timer: mmss(remain),
+  timerStyle: 'font-family: "Space Grotesk", sans-serif; font-size: 22px; font-weight: 700; padding: 4px 14px; border-radius: 10px; background: ' + (remain < 10 * 60 * 1000 ? '#FFE8D6' : '#F4F3EE') + '; color: ' + (remain < 10 * 60 * 1000 ? '#9A3412' : '#1B1F24'),
+  f: pc ? pc.f : '',
+  opts: popts.map((t, k) => {
+   const right = pc && t === pc.a; const picked = P && pc && P.ans[pc.id] === k;
+   let bg = '#FFFFFF', bd = '1px solid #D6D3C9', col = '#1B1F24', mark = '', mcol = '#1B1F24', lbg = '#F4F3EE', lcol = '#1B1F24';
+   if (pdone) {
+    if (right) { bg = '#E6F4EA'; bd = '2px solid #15803D'; mark = '✓ Correta'; mcol = '#14532D'; lbg = '#15803D'; lcol = '#FFFFFF'; }
+    else if (picked) { bg = '#FFE8D6'; bd = '2px solid #C2410C'; mark = '✗ Sua resposta'; mcol = '#9A3412'; lbg = '#C2410C'; lcol = '#FFFFFF'; }
+    else { col = '#5B6066'; }
+   } else if (picked) { bg = '#E3ECFF'; bd = '2px solid #1D4ED8'; lbg = '#1D4ED8'; lcol = '#FFFFFF'; mark = 'Marcada'; mcol = '#1D4ED8'; }
+   return { letter: 'ABCD'[k], label: t, mark: mark,
+    style: 'display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; min-height: 56px; padding: 10px 16px; box-sizing: border-box; border-radius: 12px; border: ' + bd + '; background: ' + bg + '; color: ' + col + '; font-size: 16px; line-height: 1.4; font-weight: 500',
+    letterStyle: 'flex-shrink: 0; width: 30px; height: 30px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px; background: ' + lbg + '; color: ' + lcol,
+    markStyle: 'flex-shrink: 0; font-size: 13px; font-weight: 700; color: ' + mcol,
+    pick: () => { if (!P || P.end || !pc) return; const ans = Object.assign({}, P.ans); ans[pc.id] = k; this.setState({ prova: Object.assign({}, P, { ans: ans, confirm: false }) }); } };
+  }),
+  wrongs: pc ? (OPTS[pc.id] || []).map((t, k) => ({ t: t, n: (OW[pc.id] || [])[k] || '' })) : [],
+  prev: () => pgo(pi - 1), next: () => pgo(pi + 1),
+  finishLabel: P && P.confirm ? 'Confirmar (' + (pn - panswered) + ' sem resposta)' : 'Finalizar prova',
+  finishStyle: 'min-height: 44px; padding: 0 20px; border-radius: 10px; border: 0; background: ' + (P && P.confirm ? '#C2410C' : '#1B1F24') + '; color: #FFFFFF; font-size: 15px; font-weight: 700',
+  finish: () => { if (!P || P.end) return; if (P.confirm || panswered === pn) this.finishProva(); else this.setState({ prova: Object.assign({}, P, { confirm: true }) }); },
+  chips: ppool.map((x, j) => {
+   const cur = j === pi; const has = P && P.ans[x.id] !== undefined;
+   const bg = pdone ? (isRight(x) ? '#E6F4EA' : '#FFE8D6') : (has ? '#E3ECFF' : '#FFFFFF');
+   const bc = pdone ? (isRight(x) ? '#15803D' : '#C2410C') : (has ? '#1D4ED8' : '#8A8F85');
+   return { n: x.n, aria: 'Ir para a questão ' + x.n, pick: () => pgo(j),
+    style: 'width: 44px; height: 44px; border-radius: 8px; font-size: 14px; font-weight: ' + (cur ? '700' : '500') + '; color: #1B1F24; background: ' + bg + '; border: ' + (cur ? '2px solid #1B1F24' : '1px solid ' + bc) };
+  })
+ };
   return {
-   modes: [['cards','Flashcards'],['quiz','Quiz (múltipla escolha)']].map(([k,l]) => ({ label: l, style: pill(s.mode === k), pick: () => this.setState({ mode: k, back: false }) })),
-   isCards: !quiz, isQuiz: quiz,
+   isProva: prova, notProva: !prova, pStart: prova && !P, pDone: prova && pdone, pRunning: prova && !!P && !pdone, pQ: prova && !!P && pn > 0, pv: pv,
+   modes: [['cards','Flashcards'],['quiz','Quiz (múltipla escolha)'],['prova','Prova cronometrada (1h30)']].map(([k,l]) => ({ label: l, style: pill(s.mode === k), pick: () => this.setState({ mode: k, back: false }) })),
+   isCards: s.mode === 'cards', isQuiz: quiz,
    showQuiz: !!c && quiz,
    answered: !!a,
    fbTitle: a ? (a.ok ? 'Acertou!' : 'Errou. A alternativa correta está marcada em verde.') : '',
@@ -1064,7 +1189,7 @@ class Component extends DCLogic {
    posLabel: !L.length ? '' : (quiz ? 'Questão ' + (i + 1) + ' de ' + L.length + ' · ' + rightL + ' de ' + doneL.length + ' certas' : 'Cartão ' + (i + 1) + ' de ' + L.length),
    filters: fdefs.map(([k,l]) => ({ label: l, style: pill(s.filter === k), pick: () => this.setState({ filter: k, i: 0, back: false }) })),
    doms: ddefs.map(([k,l]) => ({ label: l, style: pill(s.dom === k), pick: () => this.setState({ dom: k, i: 0, back: false }) })),
-   hasCard: !!c, noCard: !c,
+   hasCard: !!c && !prova, noCard: !c && !prova,
    showFront: !!c && !quiz && !s.back, showBack: !!c && !quiz && s.back,
    card: c ? { n: c.n, title: (s.sim === 'all' ? 'Simulado ' + c.s + ' · ' : '') + 'Questão ' + c.n, f: c.f, a: c.a, w: c.w, d: c.x, hasW: !!c.w, hasD: !!c.x, wrongs: (OPTS[c.id]||[]).map((t,k)=>({t:t,n:(OW[c.id]||[])[k]||''})), hasWr: !!OW[c.id], domLabel: DOMS[c.d],
      badge: c.e ? 'Errei' : 'Acertei',
